@@ -1,5 +1,5 @@
 # ─── Build stage: compile web SPA ────────────────────────────────────────────
-FROM node:26-alpine AS web-builder
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS web-builder
 WORKDIR /app
 COPY web/package.json ./web/
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ COPY web/ ./web/
 RUN npm run build --workspace=web
 
 # ─── Build stage: compile TypeScript server ───────────────────────────────────
-FROM node:26-alpine AS server-builder
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS server-builder
 WORKDIR /app
 COPY server/package.json ./server/
 COPY package.json package-lock.json ./
@@ -21,14 +21,14 @@ RUN npm run build --workspace=server
 # and the runtime must not carry them. They are not just dead weight: tsx and
 # vitest pull in esbuild, whose 11 MB Go binary is what the image vulnerability
 # scan trips over, and TypeScript adds another 27 MB nobody runs in production.
-FROM node:26-alpine AS prod-deps
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS prod-deps
 WORKDIR /app
 COPY server/package.json ./server/
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --workspace=server
 
 # ─── Runtime stage ────────────────────────────────────────────────────────────
-FROM node:26-alpine AS runtime
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runtime
 
 # The bw CLI version is pinned in docker/bw-cli/package.json instead of inline
 # here: Dependabot's docker updater only rewrites FROM tags and never looks at ARG
