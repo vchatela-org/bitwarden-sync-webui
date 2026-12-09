@@ -139,7 +139,7 @@ and semver versions) — see [Packages](https://github.com/vchatela-org/bitwarde
 - `docker-compose.yml` — production stack, pulls the published GHCR image.
 - `docker-compose.dev.yml` — local development stack, builds the image from source.
 
-```bash
+# Production (pulls the release of ghcr.io/vchatela-org/bitwarden-sync-webui pinned by digest)
 # Production (pulls ghcr.io/vchatela-org/bitwarden-sync-webui:latest)
 docker compose up
 

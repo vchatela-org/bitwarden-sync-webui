@@ -32,6 +32,14 @@ updates:
     schedule:
       interval: "weekly"
 
+  # docker-compose.yml pins the published image by release tag and digest.
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    cooldown:
+      default-days: 2
+    schedule:
+      interval: "weekly"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     cooldown:
