@@ -26,7 +26,7 @@
 
 services:
   webui:
-    image: ghcr.io/vchatela-org/bitwarden-sync-webui:1.8.8@sha256:5c2c98ef9b91e733ddeed7ae26cc08186aae28a095152ad8a56b829885189871
+    image: ghcr.io/vchatela-org/bitwarden-sync-webui:1.8.10@sha256:e84200f170e8f7f0a36de553444833c53165696503a46a42322ab142ee5e9777
     pull_policy: always
     ports:
       - "3000:3000"
